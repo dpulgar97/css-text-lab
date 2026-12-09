@@ -198,6 +198,23 @@
         grid-template-columns: 1fr;
     }
 
+    .clamp-output {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .output-header {
+        display: contents;
+    }
+
+    .output-label {
+        margin-bottom: 0.75rem;
+    }
+
+    .clamp-output .copy-btn {
+        margin-top: 1rem;
+    }
+
     .output-breakdown {
         flex-direction: column;
         gap: 0.5rem;
@@ -250,11 +267,6 @@
     .output-code {
         padding: 0.875rem 1rem;
         font-size: 0.8rem;
-    }
-
-    .output-header {
-        flex-direction: column;
-        align-items: stretch;
     }
 
     .output-breakdown {
