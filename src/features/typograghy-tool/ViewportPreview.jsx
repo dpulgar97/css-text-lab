@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { useViewportPreview } from '../../hooks/useViewportPreview';
 import { computeFontSizeAtViewport } from '../../utils/clamp';
 import { Minus, Plus } from 'lucide-react';
@@ -180,10 +180,12 @@ const ViewportPreview = ({ clampData }) => {
       </div>
 
       <div className="preview-note">
-        <span
-          className="note-text"
-          dangerouslySetInnerHTML={{ __html: t('tool.viewportPreview.note') }}
-        />
+        <span className="note-text">
+          <Trans
+            i18nKey="tool.viewportPreview.note"
+            components={{ code: <code /> }}
+          />
+        </span>
       </div>
     </div>
   );

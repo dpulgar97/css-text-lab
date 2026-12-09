@@ -1,6 +1,6 @@
 // src/pages/Home.jsx
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Island from '../features/typograghy-tool/Island';
@@ -14,9 +14,6 @@ const Home = () => {
     const { lang } = useParams();
     const currentLang = lang || 'en';
     const websiteURL = 'https://tusioweb.com/';
-
-    // Función helper para renderizar HTML en traducciones (como <highlight>)
-    const renderHTML = (text) => ({ __html: text });
 
     // Meta tags dinámicos según idioma (solo título y descripción)
     const getMetaTitle = () => {
@@ -79,11 +76,13 @@ const Home = () => {
                 <section className="hero-section">
                     <div className="container">
                         <div className="hero-content">
-                            {/* Título con HTML (highlight) */}
-                            <h1
-                                className="hero-title"
-                                dangerouslySetInnerHTML={renderHTML(t('home.heroTitle'))}
-                            />
+                            {/* Título con resaltado usando Trans */}
+                            <h1 className="hero-title">
+                                <Trans
+                                    i18nKey="home.heroTitle"
+                                    components={{ highlight: <span className="highlight" /> }}
+                                />
+                            </h1>
                             {/* Subtítulo traducido */}
                             <p className="hero-subtitle">{t('home.heroSubtitle')}</p>
                         </div>
