@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom'; // ← Agregar este import
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import { SITE_CONFIG } from '../config/site';
 import './Contact.css';
 
 const Contact = () => {
@@ -12,13 +13,11 @@ const Contact = () => {
     const { lang } = useParams(); // ← Obtener idioma de la URL
     const currentLang = lang || 'en';
 
-    const toolName = "Typography Tool";
-    const websiteUrl = "https://tusioweb.com";
-    const contactEmail = "tu-email@domain.com";
+    const { name: toolName, url: websiteUrl, email: contactEmail } = SITE_CONFIG;
 
     return (
         <>
-            <Helmet>
+            <Helmet htmlAttributes={{ lang: currentLang }}>
                 <title>{t('contact.title')} | {toolName}</title>
                 <meta name="description" content={t('contact.subtitle')} />
                 <link rel="canonical" href={`${websiteUrl}/${currentLang}/contact`} />

@@ -3,10 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './Footer.css';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const Footer = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
@@ -23,7 +24,7 @@ const Footer = () => {
           </Link> */}
         </div>
         <p className="footer-copy">
-          © {currentYear} Typography Tool.
+          © {CURRENT_YEAR} Typography Tool.
         </p>
       </div>
     </footer>

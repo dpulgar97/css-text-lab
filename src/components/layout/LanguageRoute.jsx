@@ -2,8 +2,7 @@
 import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-
-const supportedLanguages = ['en', 'es', 'pt'];
+import { SITE_CONFIG } from '../../config/site';
 
 const LanguageRoute = ({ children }) => {
     const { lang } = useParams();
@@ -11,7 +10,7 @@ const LanguageRoute = ({ children }) => {
     const { i18n } = useTranslation();
 
     useEffect(() => {
-        if (lang && supportedLanguages.includes(lang)) {
+        if (lang && SITE_CONFIG.supportedLanguages.includes(lang)) {
             i18n.changeLanguage(lang);
             localStorage.setItem('i18nextLng', lang);
         } else {

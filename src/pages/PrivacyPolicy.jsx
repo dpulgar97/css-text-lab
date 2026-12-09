@@ -5,21 +5,20 @@ import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import { SITE_CONFIG } from '../config/site';
 import './PrivacyPolicy.css';
 
 const PrivacyPolicy = () => {
     const { t } = useTranslation();
 
     const lastUpdated = "January 15, 2025"; // ← ACTUALIZAR CON LA FECHA REAL
-    const toolName = "Typography Tool";
-    const websiteUrl = "https://tusioweb.com";
-    const contactEmail = "tu-email@domain.com"; // ← TU EMAIL REAL
+    const { name: toolName, url: websiteUrl, email: contactEmail } = SITE_CONFIG;
     const { lang } = useParams();
     const currentLang = lang || 'en';
 
     return (
         <>
-            <Helmet>
+            <Helmet htmlAttributes={{ lang: currentLang }}>
                 <title>{t('privacy.title')} | {toolName}</title>
                 <meta name="description" content={t('privacy.section1Content')} />
                 <link rel="canonical" href={`${websiteUrl}/${currentLang}/privacy`} />

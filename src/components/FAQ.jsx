@@ -8,7 +8,8 @@ const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(null);
 
   // Obtener preguntas del JSON de traducciones
-  const faqs = t('faq.questions', { returnObjects: true });
+  const rawFaqs = t('faq.questions', { returnObjects: true });
+  const faqs = Array.isArray(rawFaqs) ? rawFaqs : [];
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -28,7 +29,7 @@ const FAQ = () => {
         <div className="faq-list">
           {faqs.map((faq, index) => (
             <div
-              key={index}
+              key={faq.question}
               className={`faq-item ${openIndex === index ? 'open' : ''}`}
             >
               <button

@@ -5,27 +5,23 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import articles from '../data/articles';
+import { SITE_CONFIG } from '../config/site';
+import { formatArticleDate } from '../utils/date';
 import './Blog.css';
+
+const SORTED_ARTICLES = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
 
 const Blog = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const currentLang = lang || 'en';
 
-  const sortedArticles = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-  const formatDate = (dateStr) => {
-    const date = new Date(dateStr + 'T00:00:00');
-    const locale = currentLang === 'es' ? 'es-ES' : currentLang === 'pt' ? 'pt-BR' : 'en-US';
-    return date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
-  };
-
   return (
     <>
-      <Helmet>
-        <title>{t('blog.title')} | Typography Tool</title>
+      <Helmet htmlAttributes={{ lang: currentLang }}>
+        <title>{t('blog.title')} | {SITE_CONFIG.name}</title>
         <meta name="description" content={t('blog.subtitle')} />
-        <link rel="canonical" href={`https://tusioweb.com/${currentLang}/blog`} />
+        <link rel="canonical" href={`${SITE_CONFIG.url}/${currentLang}/blog`} />
       </Helmet>
 
       <Navbar />
@@ -38,12 +34,12 @@ const Blog = () => {
           </header>
 
           <div className="articles-list">
-            {sortedArticles.map((article) => {
+            {SORTED_ARTICLES.map((article) => {
               const content = article[currentLang] || article.en;
               return (
                 <article key={article.id} className="article-card">
                   <div className="article-card-date">
-                    <time dateTime={article.date}>{formatDate(article.date)}</time>
+                    <time dateTime={article.date}>{formatArticleDate(article.date, currentLang)}</time>
                   </div>
                   <div className="article-card-content">
                     <h2 className="article-card-title">

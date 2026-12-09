@@ -5,6 +5,8 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import articles from '../data/articles';
+import { SITE_CONFIG } from '../config/site';
+import { formatArticleDate } from '../utils/date';
 import './Blog.css';
 
 const BlogArticle = () => {
@@ -22,20 +24,14 @@ const BlogArticle = () => {
 
   const content = article[currentLang] || article.en;
 
-  const formatDate = (dateStr) => {
-    const date = new Date(dateStr + 'T00:00:00');
-    const locale = currentLang === 'es' ? 'es-ES' : currentLang === 'pt' ? 'pt-BR' : 'en-US';
-    return date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
-  };
-
   return (
     <>
-      <Helmet>
-        <title>{content.title} | Typography Tool</title>
+      <Helmet htmlAttributes={{ lang: currentLang }}>
+        <title>{content.title} | {SITE_CONFIG.name}</title>
         <meta name="description" content={content.preview} />
         <link
           rel="canonical"
-          href={`https://tusioweb.com/${currentLang}/blog/${article.slug}`}
+          href={`${SITE_CONFIG.url}/${currentLang}/blog/${article.slug}`}
         />
       </Helmet>
 
@@ -52,7 +48,7 @@ const BlogArticle = () => {
               <h1 className="article-title">{content.title}</h1>
               <div className="article-meta">
                 <time dateTime={article.date}>
-                  {t('blog.publishedOn')} {formatDate(article.date)}
+                  {t('blog.publishedOn')} {formatArticleDate(article.date, currentLang)}
                 </time>
               </div>
             </header>
@@ -61,7 +57,7 @@ const BlogArticle = () => {
               <h2 className="article-toc-title">{t('blog.tableOfContents')}</h2>
               <ol className="article-toc-list">
                 {content.sections.map((section, index) => (
-                  <li key={index}>
+                  <li key={section.title}>
                     <a href={`#section-${index}`}>{section.title}</a>
                   </li>
                 ))}
@@ -70,7 +66,7 @@ const BlogArticle = () => {
 
             <div className="article-body">
               {content.sections.map((section, index) => (
-                <section key={index} id={`section-${index}`} className="article-section">
+                <section key={section.title} id={`section-${index}`} className="article-section">
                   <h2 className="article-section-title">{section.title}</h2>
                   <p className="article-section-text">{section.text}</p>
                 </section>

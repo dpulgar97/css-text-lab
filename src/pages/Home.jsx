@@ -7,13 +7,19 @@ import Island from '../features/typograghy-tool/Island';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FAQ from '../components/FAQ';
+import { SITE_CONFIG } from '../config/site';
 import './Home.css';
 
 const Home = () => {
     const { t } = useTranslation();
     const { lang } = useParams();
     const currentLang = lang || 'en';
-    const websiteURL = 'https://tusioweb.com/';
+    const websiteURL = SITE_CONFIG.url;
+
+    const getFeatures = (key) => {
+        const list = t(key, { returnObjects: true });
+        return Array.isArray(list) ? list : [];
+    };
 
     // Meta tags dinámicos según idioma (solo título y descripción)
     const getMetaTitle = () => {
@@ -30,7 +36,7 @@ const Home = () => {
 
     return (
         <>
-            <Helmet>
+            <Helmet htmlAttributes={{ lang: currentLang }}>
                 {/* Título y descripción dinámicos según idioma */}
                 <title>{getMetaTitle()}</title>
                 <meta name="description" content={getMetaDescription()} />
@@ -49,12 +55,7 @@ const Home = () => {
                 <link rel="alternate" hrefLang="pt" href={`${websiteURL}/pt`} />
                 <link rel="alternate" hrefLang="x-default" href={`${websiteURL}/en`} />
 
-                {/* Open Graph con locale */}
-                <meta property="og:locale" content={currentLang === 'es' ? 'es_ES' : currentLang === 'pt' ? 'pt_BR' : 'en_US'} />
-                <meta property="og:url" content={`${websiteURL}/${currentLang}`} />
-                {/* Hreflang para multi-idioma (IMPORTANTE para SEO) */}
-
-                {/* Open Graph (en inglés como fallback global) */}
+                {/* Open Graph */}
                 <meta property="og:title" content="CSS Clamp Generator & Unit Converter" />
                 <meta property="og:description" content="Generate responsive font-size clamp() values instantly. Free typography tool for developers." />
                 <meta property="og:type" content="website" />
@@ -113,8 +114,8 @@ const Home = () => {
                                 <p className="step-description">{t('home.step1Desc')}</p>
                                 <ul className="step-features">
                                     {/* Features TRADUCIDAS - Mapeo del array */}
-                                    {t('home.step1Features', { returnObjects: true }).map((feature, index) => (
-                                        <li key={index}>✓ {feature}</li>
+                                    {getFeatures('home.step1Features').map((feature) => (
+                                        <li key={feature}>✓ {feature}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -129,8 +130,8 @@ const Home = () => {
                                 <p className="step-description">{t('home.step2Desc')}</p>
                                 <ul className="step-features">
                                     {/* Features TRADUCIDAS - Mapeo del array */}
-                                    {t('home.step2Features', { returnObjects: true }).map((feature, index) => (
-                                        <li key={index}>✓ {feature}</li>
+                                    {getFeatures('home.step2Features').map((feature) => (
+                                        <li key={feature}>✓ {feature}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -145,8 +146,8 @@ const Home = () => {
                                 <p className="step-description">{t('home.step3Desc')}</p>
                                 <ul className="step-features">
                                     {/* Features TRADUCIDAS - Mapeo del array */}
-                                    {t('home.step3Features', { returnObjects: true }).map((feature, index) => (
-                                        <li key={index}>✓ {feature}</li>
+                                    {getFeatures('home.step3Features').map((feature) => (
+                                        <li key={feature}>✓ {feature}</li>
                                     ))}
                                 </ul>
                             </div>
