@@ -18,12 +18,6 @@ export const useConverter = () => {
   const [viewportWidth, setViewportWidth] = useState("");
   const [viewportHeight, setViewportHeight] = useState("");
 
-  const [toast, setToast] = useState({
-    show: false,
-    message: "",
-    type: "error",
-  });
-
   // Detectar si necesitamos el input de viewport
   const needsViewportInput = useMemo(() => {
     return (
@@ -32,13 +26,6 @@ export const useConverter = () => {
       toUnit === "vh" ||
       toUnit === "vw"
     );
-  }, [fromUnit, toUnit]);
-
-  // Label dinámico para el viewport
-  const viewportLabel = useMemo(() => {
-    if (fromUnit === "vh" || toUnit === "vh") return "Viewport Height (px)";
-    if (fromUnit === "vw" || toUnit === "vw") return "Viewport Width (px)";
-    return "Viewport Size (px)";
   }, [fromUnit, toUnit]);
 
   // Resultado calculado como estado derivado (useMemo en lugar de useState + useEffect)
@@ -68,19 +55,18 @@ export const useConverter = () => {
   const handleFromUnitChange = (e) => setFromUnit(e.target.value);
   const handleToUnitChange = (e) => setToUnit(e.target.value);
 
-  // Handlers para viewport
+  // Handlers para viewport (solo enteros positivos)
   const handleViewportWidthChange = (e) => {
-    setViewportWidth(e.target.value);
+    const value = e.target.value;
+    if (value === "" || /^\d*$/.test(value)) {
+      setViewportWidth(value);
+    }
   };
   const handleViewportHeightChange = (e) => {
-    setViewportHeight(e.target.value);
-  };
-
-  const _showToast = (message, type = "error") => {
-    setToast({ show: true, message, type });
-    setTimeout(() => {
-      setToast({ show: false, message: "", type: "error" });
-    }, 3000);
+    const value = e.target.value;
+    if (value === "" || /^\d*$/.test(value)) {
+      setViewportHeight(value);
+    }
   };
 
   return {
@@ -93,13 +79,10 @@ export const useConverter = () => {
     result,
     units: UNITS,
     needsViewportInput,
-    viewportLabel,
-    toast,
     handleInputChange,
     handleFromUnitChange,
     handleToUnitChange,
     handleViewportWidthChange,
     handleViewportHeightChange,
-    hideToast: () => setToast({ ...toast, show: false }),
   };
 };

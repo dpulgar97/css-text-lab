@@ -1,6 +1,7 @@
 // src/features/typography-tool/ClampGenerator.jsx
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import CopyButton from '../../components/CopyButton';
 import './ClampGenerator.css';
 
 const ClampGenerator = ({
@@ -20,31 +21,6 @@ const ClampGenerator = ({
     handleFontUnitChange,
 }) => {
     const { t } = useTranslation();
-    const [isCopied, setIsCopied] = useState(false);
-
-    const handleCopy = async () => {
-        if (!clampResult) return;
-
-        try {
-            const textToCopy = `font-size: ${clampResult.full};`;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(textToCopy);
-            } else {
-                const textarea = document.createElement('textarea');
-                textarea.value = textToCopy;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-            }
-            setIsCopied(true);
-            setTimeout(() => setIsCopied(false), 2000);
-        } catch (err) {
-            console.error('Failed to copy:', err);
-        }
-    };
 
     return (
         <div className="clamp-generator">
@@ -175,30 +151,11 @@ const ClampGenerator = ({
                         <span className="output-label">{t('tool.clampGenerator.cssOutput')}</span>
 
                         {/* Botón Copy - TRADUCIDO con estado */}
-                        <button
-                            type="button"
-                            onClick={handleCopy}
-                            className={`copy-btn ${isCopied ? 'copied' : ''}`}
-                            aria-label={t('tool.clampGenerator.copy')}
-                            title={t('tool.clampGenerator.copy')}
-                        >
-                            {isCopied ? (
-                                <>
-                                    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <path d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    <span>{t('tool.clampGenerator.copied')}</span>
-                                </>
-                            ) : (
-                                <>
-                                    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-                                    </svg>
-                                    <span>{t('tool.clampGenerator.copy')}</span>
-                                </>
-                            )}
-                        </button>
+                        <CopyButton
+                            text={`font-size: ${clampResult.full};`}
+                            copyLabel={t('tool.clampGenerator.copy')}
+                            copiedLabel={t('tool.clampGenerator.copied')}
+                        />
                     </div>
 
                     {/* El código CSS generado NO se traduce (es código) */}

@@ -71,13 +71,13 @@ const fromPixels = (valueInPx, unit, baseFontSize, viewportWidth, viewportHeight
       return valueInPx;
     case "rem":
     case "em":
-      return valueInPx / baseFontSize;
+      return baseFontSize > 0 ? valueInPx / baseFontSize : 0;
     case "pt":
       return valueInPx / (4 / 3);
     case "vh":
-      return (valueInPx / viewportHeight) * 100;
+      return viewportHeight > 0 ? (valueInPx / viewportHeight) * 100 : 0;
     case "vw":
-      return (valueInPx / viewportWidth) * 100;
+      return viewportWidth > 0 ? (valueInPx / viewportWidth) * 100 : 0;
     default:
       return valueInPx;
   }
@@ -87,5 +87,6 @@ const fromPixels = (valueInPx, unit, baseFontSize, viewportWidth, viewportHeight
  * Formatea el resultado para mostrarlo (máximo 4 decimales, sin ceros innecesarios)
  */
 export const formatResult = (value) => {
+  if (!Number.isFinite(value)) return 0;
   return parseFloat(value.toFixed(4));
 };

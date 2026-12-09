@@ -1,7 +1,8 @@
 // src/features/typography-tool/UnitConverter.jsx
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConverter } from '../../hooks/useConverter';
+import CopyButton from '../../components/CopyButton';
 import './UnitConverter.css';
 
 const UnitConverter = () => {
@@ -20,45 +21,10 @@ const UnitConverter = () => {
     handleViewportWidthChange,
     handleViewportHeightChange,
     needsViewportInput,
-    viewportLabel,
-    toast,
-    hideToast,
   } = useConverter();
-
-  const [isCopied, setIsCopied] = useState(false);
-
-  const handleCopyResult = async () => {
-    const textToCopy = `${result} ${toUnit}`;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(textToCopy);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = textToCopy;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
-    }
-  };
 
   return (
     <div className="unit-converter">
-      {/* Toast */}
-      {toast.show && (
-        <div className={`toast toast-${toast.type}`} role="alert">
-          <span className="toast-message">{toast.message}</span>
-          <button onClick={hideToast} className="toast-close" aria-label="Close">&times;</button>
-        </div>
-      )}
-
       {/* Título - TRADUCIDO */}
       <h2 className="converter-title">{t('tool.unitConverter.title')}</h2>
 
@@ -124,8 +90,8 @@ const UnitConverter = () => {
           {fromUnit === "vw" || toUnit === "vw" ? (
             <div className="input-group full-width">
               <label htmlFor="viewportWidth" className="input-label">
-                {viewportLabel}
-                <span className="input-hint">Required for vw calculations</span>
+                {t('tool.unitConverter.viewportWidth')}
+                <span className="input-hint">{t('tool.unitConverter.viewportWidthHint')}</span>
               </label>
               <input
                 type="text"
@@ -133,8 +99,8 @@ const UnitConverter = () => {
                 value={viewportWidth}
                 onChange={handleViewportWidthChange}
                 className="input-field"
-                placeholder="0"
-                inputMode="decimal"
+                placeholder="1920"
+                inputMode="numeric"
                 lang="en-US"
               />
             </div>
@@ -142,8 +108,8 @@ const UnitConverter = () => {
           {fromUnit === "vh" || toUnit === "vh" ? (
             <div className="input-group full-width">
               <label htmlFor="viewportHeight" className="input-label">
-                {viewportLabel}
-                <span className="input-hint">Required for vh calculations</span>
+                {t('tool.unitConverter.viewportHeight')}
+                <span className="input-hint">{t('tool.unitConverter.viewportHeightHint')}</span>
               </label>
               <input
                 type="text"
@@ -151,8 +117,8 @@ const UnitConverter = () => {
                 value={viewportHeight}
                 onChange={handleViewportHeightChange}
                 className="input-field"
-                placeholder="0"
-                inputMode="decimal"
+                placeholder="1080"
+                inputMode="numeric"
                 lang="en-US"
               />
             </div>
@@ -175,30 +141,11 @@ const UnitConverter = () => {
           {/* "Result:" - TRADUCIDO */}
           <span className="result-label">{t('tool.unitConverter.result')}:</span>
           {/* Botón Copy - TRADUCIDO con estado */}
-          <button
-            type="button"
-            onClick={handleCopyResult}
-            className={`copy-btn ${isCopied ? 'copied' : ''}`}
-            aria-label={t('tool.unitConverter.copy')}
-            title={t('tool.unitConverter.copy')}
-          >
-            {isCopied ? (
-              <>
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 13l4 4L19 7" />
-                </svg>
-                <span>{t('tool.unitConverter.copied')}</span>
-              </>
-            ) : (
-              <>
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-                </svg>
-                <span>{t('tool.unitConverter.copy')}</span>
-              </>
-            )}
-          </button>
+          <CopyButton
+            text={`${result} ${toUnit}`}
+            copyLabel={t('tool.unitConverter.copy')}
+            copiedLabel={t('tool.unitConverter.copied')}
+          />
         </div>
         {/* El resultado numérico (1 rem) NO se traduce */}
         <span className="result-value">{result} {toUnit}</span>

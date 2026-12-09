@@ -145,7 +145,11 @@
       "result": "Resultado",
       "copy": "Copiar",
       "copied": "Copiado!",
-      "formula": "{{value}} {{from}} = {{result}} {{to}}"
+      "formula": "{{value}} {{from}} = {{result}} {{to}}",
+      "viewportWidth": "Largura do Viewport (px)",
+      "viewportHeight": "Altura do Viewport (px)",
+      "viewportWidthHint": "Necessário para cálculos vw",
+      "viewportHeightHint": "Necessário para cálculos vh"
     },
     "clampGenerator": {
       "title": "Gerador de Clamp",
