@@ -14,28 +14,38 @@ const Navbar = () => {
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
 
-  const isActive = (path) => location.pathname === `/${lang}${path}`;
+  const currentLang = lang || 'en';
+  const isActive = (path) =>
+    path === '/'
+      ? location.pathname === `/${currentLang}` || location.pathname === `/${currentLang}/`
+      : location.pathname === `/${currentLang}${path}`;
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.top = '0';
-      document.body.style.width = '100%';
-    } else {
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-    }
+    if (!menuOpen) return;
+
+    const scrollY = window.scrollY;
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = '100%';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
     return () => {
       document.body.style.overflow = '';
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      window.scrollTo(0, scrollY);
     };
   }, [menuOpen]);
 
@@ -89,6 +99,7 @@ const Navbar = () => {
         </nav>
 
         <button
+          type="button"
           className={`menu-toggle ${menuOpen ? 'hidden' : ''}`}
           onClick={toggleMenu}
           aria-label="Open menu"
@@ -98,6 +109,7 @@ const Navbar = () => {
         </button>
 
         <button
+          type="button"
           className={`mobile-close-header ${menuOpen ? 'visible' : ''}`}
           onClick={closeMenu}
           aria-label="Close menu"
@@ -106,7 +118,14 @@ const Navbar = () => {
         </button>
       </div>
 
-      {menuOpen && <div className="nav-overlay active" onClick={closeMenu} />}
+      {menuOpen && (
+        <button
+          type="button"
+          className="nav-overlay active"
+          onClick={closeMenu}
+          aria-label="Close menu"
+        />
+      )}
     </header>
   );
 };

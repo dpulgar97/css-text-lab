@@ -80,6 +80,10 @@
   margin-left: auto;
 }
 
+.nav-overlay {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -131,6 +135,10 @@
     top: 73px;
     inset: 0;
     z-index: 999;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
   }
 
   .nav-overlay.active {

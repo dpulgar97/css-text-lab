@@ -32,6 +32,8 @@ const FAQ = () => {
               className={`faq-item ${openIndex === index ? 'open' : ''}`}
             >
               <button
+                type="button"
+                id={`faq-question-${index}`}
                 className="faq-question"
                 onClick={() => toggleFAQ(index)}
                 aria-expanded={openIndex === index}
@@ -53,6 +55,7 @@ const FAQ = () => {
                 id={`faq-answer-${index}`}
                 className="faq-answer"
                 role="region"
+                aria-labelledby={`faq-question-${index}`}
                 aria-hidden={openIndex !== index}
               >
                 <div className="answer-content">

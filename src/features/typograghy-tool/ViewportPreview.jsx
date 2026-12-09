@@ -107,6 +107,7 @@ const ViewportPreview = ({ clampData }) => {
 
         <div className="slider-row">
           <button
+            type="button"
             className="slider-step-btn"
             onClick={stepDown}
             aria-label={t('tool.viewportPreview.decrease')}
@@ -136,6 +137,7 @@ const ViewportPreview = ({ clampData }) => {
           </div>
 
           <button
+            type="button"
             className="slider-step-btn"
             onClick={stepUp}
             aria-label={t('tool.viewportPreview.increase')}
@@ -155,7 +157,7 @@ const ViewportPreview = ({ clampData }) => {
           <span className="topbar-width">{viewportWidth}px</span>
         </div>
         <div className="preview-content">
-          <h1
+          <p
             className="preview-heading"
             style={{
               ...previewStyle,
@@ -163,7 +165,7 @@ const ViewportPreview = ({ clampData }) => {
             }}
           >
             {previewText}
-          </h1>
+          </p>
           <p
             className="preview-paragraph"
             style={{

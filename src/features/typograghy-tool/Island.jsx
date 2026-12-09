@@ -34,7 +34,7 @@ const Island = () => {
   return (
     <div className="island-container">
        <header className="island-header">
-        <h1 className="island-title">{t('tool.island.title')}</h1>
+        <h2 className="island-title">{t('tool.island.title')}</h2>
         <p className="island-subtitle">
           {t('tool.island.subtitle')}
         </p>

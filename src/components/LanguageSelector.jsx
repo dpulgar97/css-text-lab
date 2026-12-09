@@ -69,7 +69,12 @@ const LanguageSelector = () => {
   const { lang } = useParams();
   const location = useLocation();
 
-  const currentLang = lang || i18n.language || 'en';
+  const rawLang = (lang || i18n.language || 'en').split('-')[0];
+  const currentLang = LANGUAGES.some((l) => l.code === rawLang) ? rawLang : 'en';
+  const activeIndex = Math.max(
+    0,
+    LANGUAGES.findIndex((l) => l.code === currentLang),
+  );
 
   const changeLanguage = (newLang) => {
     if (newLang === currentLang) return;
@@ -77,31 +82,32 @@ const LanguageSelector = () => {
     i18n.changeLanguage(newLang);
     localStorage.setItem('i18nextLng', newLang);
 
-    const currentPath = location.pathname.replace(`/${lang}`, '');
-    navigate(`/${newLang}${currentPath || ''}`, { replace: true });
+    const currentPath = location.pathname.replace(/^\/(en|es|pt)(?=\/|$)/, '');
+    navigate(`/${newLang}${currentPath}`, { replace: true });
   };
 
   return (
     <div className="language-selector" role="radiogroup" aria-label="Select language">
-      {LANGUAGES.map((lang) => {
-        const FlagComponent = FLAGS[lang.code];
+      {LANGUAGES.map((langOption) => {
+        const FlagComponent = FLAGS[langOption.code];
         return (
           <button
-            key={lang.code}
-            className={`lang-btn ${lang.code === currentLang ? 'active' : ''}`}
-            onClick={() => changeLanguage(lang.code)}
+            key={langOption.code}
+            type="button"
+            className={`lang-btn ${langOption.code === currentLang ? 'active' : ''}`}
+            onClick={() => changeLanguage(langOption.code)}
             role="radio"
-            aria-checked={lang.code === currentLang}
-            aria-label={lang.label}
+            aria-checked={langOption.code === currentLang}
+            aria-label={langOption.label}
           >
             <FlagComponent />
-            <span className="lang-label">{lang.label}</span>
+            <span className="lang-label">{langOption.label}</span>
           </button>
         );
       })}
       <div
         className="lang-indicator"
-        style={{ transform: `translateX(${LANGUAGES.findIndex((l) => l.code === currentLang) * 100}%)` }}
+        style={{ transform: `translateX(${activeIndex * 100}%)` }}
       />
     </div>
   );
