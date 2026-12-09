@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://tusioweb.com/en</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/contact</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/contact" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/contact</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/contact" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/contact</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/contact" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/privacy</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/privacy" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/privacy</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/privacy" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/privacy</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/privacy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/privacy" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog/understanding-css-clamp</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/understanding-css-clamp" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog/understanding-css-clamp</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/understanding-css-clamp" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog/understanding-css-clamp</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/understanding-css-clamp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/understanding-css-clamp" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog/rem-vs-em-units</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/rem-vs-em-units" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog/rem-vs-em-units</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/rem-vs-em-units" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog/rem-vs-em-units</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/rem-vs-em-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/rem-vs-em-units" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog/viewport-units-guide</loc>
+    <lastmod>2026-05-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/viewport-units-guide" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog/viewport-units-guide</loc>
+    <lastmod>2026-05-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/viewport-units-guide" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog/viewport-units-guide</loc>
+    <lastmod>2026-05-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/viewport-units-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/viewport-units-guide" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog/typography-accessibility</loc>
+    <lastmod>2026-05-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/typography-accessibility" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog/typography-accessibility</loc>
+    <lastmod>2026-05-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/typography-accessibility" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog/typography-accessibility</loc>
+    <lastmod>2026-05-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/typography-accessibility" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/typography-accessibility" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog/css-logical-properties</loc>
+    <lastmod>2026-04-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/css-logical-properties" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog/css-logical-properties</loc>
+    <lastmod>2026-04-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/css-logical-properties" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog/css-logical-properties</loc>
+    <lastmod>2026-04-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/css-logical-properties" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/css-logical-properties" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/en/blog/variable-fonts-web</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/variable-fonts-web" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/es/blog/variable-fonts-web</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/variable-fonts-web" />
+  </url>
+  <url>
+    <loc>https://tusioweb.com/pt/blog/variable-fonts-web</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tusioweb.com/en/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tusioweb.com/es/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tusioweb.com/pt/blog/variable-fonts-web" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tusioweb.com/en/blog/variable-fonts-web" />
+  </url>
+</urlset>

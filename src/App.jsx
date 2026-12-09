@@ -7,6 +7,7 @@ import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Blog from './pages/Blog';
 import BlogArticle from './pages/BlogArticle';
+import NotFound from './pages/NotFound';
 
 import './App.css';
 
@@ -66,14 +67,15 @@ function App() {
         <Route path="/:lang/privacy" element={<LanguageRoute><PrivacyPolicy /></LanguageRoute>} />
         <Route path="/:lang/blog" element={<LanguageRoute><Blog /></LanguageRoute>} />
         <Route path="/:lang/blog/:slug" element={<LanguageRoute><BlogArticle /></LanguageRoute>} />
+        <Route path="/:lang/*" element={<LanguageRoute><NotFound /></LanguageRoute>} />
 
         {/* Redirigir rutas sin idioma a /en */}
         <Route path="/contact" element={<Navigate to="/en/contact" replace />} />
         <Route path="/privacy" element={<Navigate to="/en/privacy" replace />} />
         <Route path="/blog" element={<Navigate to="/en/blog" replace />} />
 
-        {/* Redirigir rutas desconocidas a /en */}
-        <Route path="*" element={<Navigate to="/en" replace />} />
+        {/* Página 404 para rutas desconocidas */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

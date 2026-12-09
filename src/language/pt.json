@@ -185,6 +185,13 @@
     "backToBlog": "← Voltar ao Blog",
     "tableOfContents": "Índice"
   },
+  "notFound": {
+    "title": "Página Não Encontrada",
+    "heading": "Página Não Encontrada",
+    "description": "A página que você procura não existe ou foi movida. Você pode voltar para a ferramenta de tipografia ou explorar o blog.",
+    "backHome": "Ir para a Ferramenta",
+    "visitBlog": "Visitar Blog"
+  },
   "faq": {
     "title": "Perguntas Frequentes",
     "subtitle": "Tudo o que você precisa saber sobre CSS clamp() e tipografia responsiva.",

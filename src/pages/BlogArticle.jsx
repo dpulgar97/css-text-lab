@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import NotFound from './NotFound';
 import articles from '../data/articles';
 import { SITE_CONFIG } from '../config/site';
 import { formatArticleDate } from '../utils/date';
@@ -19,7 +20,7 @@ const BlogArticle = () => {
   }, [slug]);
 
   if (!article) {
-    return <Navigate to={`/${currentLang}/blog`} replace />;
+    return <NotFound />;
   }
 
   const content = article[currentLang] || article.en;
