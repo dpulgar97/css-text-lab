@@ -1,26 +1,35 @@
 // src/features/typography-tool/Island.jsx
-import React, { useState, useCallback } from 'react';
+import React, { useMemo } from 'react';
 import UnitConverter from './UnitConverter';
 import ClampGenerator from './ClampGenerator';
 import ViewportPreview from './ViewportPreview';
 import { useTranslation } from 'react-i18next';
+import { useClamp } from '../../hooks/useClamp';
 
 import './Island.css';
 
 const Island = () => {
-  const [clampData, setClampData] = useState({
-    clampValue: '',
-    fontUnit: 'rem',
-    viewportMin: 600,
-    viewportMax: 1400,
-    fontSizeMin: 16,
-    fontSizeMax: 24,
-  });
   const { t } = useTranslation();
+  const clamp = useClamp();
 
-  const handleClampChange = useCallback((data) => {
-    setClampData(data);
-  }, []);
+  const clampData = useMemo(
+    () => ({
+      clampValue: clamp.clampResult?.full || '',
+      fontUnit: clamp.fontUnit,
+      viewportMin: parseFloat(clamp.viewportMin) || 600,
+      viewportMax: parseFloat(clamp.viewportMax) || 1400,
+      fontSizeMin: parseFloat(clamp.fontSizeMin) || 16,
+      fontSizeMax: parseFloat(clamp.fontSizeMax) || 24,
+    }),
+    [
+      clamp.clampResult,
+      clamp.fontUnit,
+      clamp.viewportMin,
+      clamp.viewportMax,
+      clamp.fontSizeMin,
+      clamp.fontSizeMax,
+    ],
+  );
 
   return (
     <div className="island-container">
@@ -39,7 +48,7 @@ const Island = () => {
           </div>
 
           <div className="control-section">
-            <ClampGenerator onClampChange={handleClampChange} />
+            <ClampGenerator {...clamp} />
           </div>
         </section>
 

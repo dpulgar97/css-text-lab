@@ -1,43 +1,26 @@
 // src/features/typography-tool/ClampGenerator.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useClamp } from '../../hooks/useClamp';
 import './ClampGenerator.css';
 
-const ClampGenerator = ({ onClampChange }) => {
+const ClampGenerator = ({
+    viewportMin,
+    viewportMax,
+    viewportUnit,
+    fontSizeMin,
+    fontSizeMax,
+    fontUnit,
+    clampResult,
+    error,
+    fontUnits,
+    handleViewportMinChange,
+    handleViewportMaxChange,
+    handleFontSizeMinChange,
+    handleFontSizeMaxChange,
+    handleFontUnitChange,
+}) => {
     const { t } = useTranslation();
-    const {
-        viewportMin,
-        viewportMax,
-        viewportUnit,
-        fontSizeMin,
-        fontSizeMax,
-        fontUnit,
-        clampResult,
-        error,
-        fontUnits,
-        handleViewportMinChange,
-        handleViewportMaxChange,
-        handleFontSizeMinChange,
-        handleFontSizeMaxChange,
-        handleFontUnitChange,
-    } = useClamp();
-
     const [isCopied, setIsCopied] = useState(false);
-
-    // Notificar al padre cuando cambia el clamp generado
-    useEffect(() => {
-        if (clampResult?.full && onClampChange) {
-            onClampChange({
-                clampValue: clampResult.full,
-                fontUnit,
-                viewportMin: parseFloat(viewportMin) || 600,
-                viewportMax: parseFloat(viewportMax) || 1400,
-                fontSizeMin: parseFloat(fontSizeMin) || 16,
-                fontSizeMax: parseFloat(fontSizeMax) || 24,
-            });
-        }
-    }, [clampResult, fontUnit, viewportMin, viewportMax, fontSizeMin, fontSizeMax, onClampChange]);
 
     const handleCopy = async () => {
         if (!clampResult) return;

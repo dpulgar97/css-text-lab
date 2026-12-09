@@ -2,9 +2,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { loadGoogleFont, GOOGLE_FONTS } from "../utils/fonts";
 
-export const useViewportPreview = (initialClamp = "") => {
+export const useViewportPreview = () => {
   const [selectedFont, setSelectedFont] = useState("Inter");
-  const [clampValue, setClampValue] = useState(initialClamp);
 
   // Cargar fuente cuando cambia
   useEffect(() => {
@@ -18,13 +17,7 @@ export const useViewportPreview = (initialClamp = "") => {
     setSelectedFont(e.target.value);
   }, []);
 
-  const updateClamp = useCallback((newClamp) => {
-    setClampValue(newClamp);
-  }, []);
-
-  // Estilo directo con el clamp
   const previewStyle = {
-    fontSize: clampValue || "1rem",
     fontFamily:
       selectedFont === "system-ui"
         ? "system-ui, -apple-system, sans-serif"
@@ -33,10 +26,8 @@ export const useViewportPreview = (initialClamp = "") => {
 
   return {
     selectedFont,
-    clampValue,
     fonts: GOOGLE_FONTS,
     previewStyle,
     handleFontChange,
-    updateClamp,
   };
 };

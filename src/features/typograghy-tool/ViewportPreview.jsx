@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useViewportPreview } from '../../hooks/useViewportPreview';
 import { computeFontSizeAtViewport } from '../../utils/clamp';
@@ -15,29 +15,23 @@ const ViewportPreview = ({ clampData }) => {
     fonts,
     previewStyle,
     handleFontChange,
-    updateClamp,
-  } = useViewportPreview(clampData?.clampValue);
+  } = useViewportPreview();
 
   const { clampValue, fontUnit, viewportMin, viewportMax, fontSizeMin, fontSizeMax } = clampData || {};
 
-  const [viewportWidth, setViewportWidth] = useState(() => {
-    if (viewportMin && viewportMax) {
-      return Math.round((viewportMin + viewportMax) / 2);
-    }
-    return 750;
+  const rangeKey = `${viewportMin ?? ''}-${viewportMax ?? ''}`;
+  const defaultWidth =
+    viewportMin && viewportMax
+      ? Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, Math.round((viewportMin + viewportMax) / 2)))
+      : 750;
+
+  const [sliderState, setSliderState] = useState({
+    rangeKey,
+    width: defaultWidth,
   });
 
-  useEffect(() => {
-    if (clampValue) {
-      updateClamp(clampValue);
-    }
-  }, [clampValue, updateClamp]);
-
-  useEffect(() => {
-    if (viewportMin && viewportMax) {
-      setViewportWidth(Math.round((viewportMin + viewportMax) / 2));
-    }
-  }, [viewportMin, viewportMax]);
+  const viewportWidth =
+    sliderState.rangeKey === rangeKey ? sliderState.width : defaultWidth;
 
   const computedFontSize = clampValue
     ? computeFontSizeAtViewport(viewportWidth, viewportMin, viewportMax, fontSizeMin, fontSizeMax)
@@ -47,17 +41,26 @@ const ViewportPreview = ({ clampData }) => {
 
   const sliderProgress = ((viewportWidth - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN)) * 100;
 
-  const handleSliderChange = useCallback((e) => {
-    setViewportWidth(Number(e.target.value));
-  }, []);
+  const handleSliderChange = useCallback(
+    (e) => {
+      setSliderState({ rangeKey, width: Number(e.target.value) });
+    },
+    [rangeKey],
+  );
 
   const stepUp = useCallback(() => {
-    setViewportWidth((prev) => Math.min(prev + 10, SLIDER_MAX));
-  }, []);
+    setSliderState((prev) => {
+      const base = prev.rangeKey === rangeKey ? prev.width : defaultWidth;
+      return { rangeKey, width: Math.min(base + 10, SLIDER_MAX) };
+    });
+  }, [rangeKey, defaultWidth]);
 
   const stepDown = useCallback(() => {
-    setViewportWidth((prev) => Math.max(prev - 10, SLIDER_MIN));
-  }, []);
+    setSliderState((prev) => {
+      const base = prev.rangeKey === rangeKey ? prev.width : defaultWidth;
+      return { rangeKey, width: Math.max(base - 10, SLIDER_MIN) };
+    });
+  }, [rangeKey, defaultWidth]);
 
   const previewText = 'The quick brown fox jumps over the lazy dog. 0123456789';
   const previewParagraph = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';

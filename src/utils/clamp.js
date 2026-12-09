@@ -26,6 +26,7 @@ export const calculateClamp = (
   fontSizeMin,
   fontSizeMax,
   fontUnit,
+  baseFontSize = 16,
 ) => {
   // Validaciones básicas
   if (viewportMin >= viewportMax) {
@@ -36,19 +37,30 @@ export const calculateClamp = (
     return { error: "Font size min must be less than font size max" };
   }
 
-  // Calcular la pendiente de la función lineal
-  const slope = (fontSizeMax - fontSizeMin) / (viewportMax - viewportMin);
+  // Convertir a px cuando fontUnit es rem para calcular pendiente e intercepto correctamente
+  const unitFactor = fontUnit === "rem" ? baseFontSize : 1;
+  const minPx = fontSizeMin * unitFactor;
+  const maxPx = fontSizeMax * unitFactor;
 
-  // Calcular el intercepto
-  const intercept = fontSizeMin - slope * viewportMin;
+  const slopePx = (maxPx - minPx) / (viewportMax - viewportMin);
+  const interceptPx = minPx - slopePx * viewportMin;
+  const interceptOut = interceptPx / unitFactor;
+  const vwValue = slopePx * 100;
 
   // Formatear valores
   const format = (num) => parseFloat(num.toFixed(4));
+  const formattedIntercept = format(interceptOut);
+  const formattedVw = format(vwValue);
+
+  const ideal =
+    formattedIntercept < 0
+      ? `${formattedVw}vw - ${format(Math.abs(interceptOut))}${fontUnit}`
+      : `${formattedIntercept}${fontUnit} + ${formattedVw}vw`;
 
   return {
     min: `${format(fontSizeMin)}${fontUnit}`,
     max: `${format(fontSizeMax)}${fontUnit}`,
-    ideal: `${format(intercept)}${fontUnit} + ${format(slope * 100)}vw`,
-    full: `clamp(${format(fontSizeMin)}${fontUnit}, ${format(intercept)}${fontUnit} + ${format(slope * 100)}vw, ${format(fontSizeMax)}${fontUnit})`,
+    ideal,
+    full: `clamp(${format(fontSizeMin)}${fontUnit}, ${ideal}, ${format(fontSizeMax)}${fontUnit})`,
   };
 };
