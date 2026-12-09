@@ -1,7 +1,7 @@
 // src/pages/Contact.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom'; // ← Agregar este import
+import { Link, useParams } from 'react-router-dom'; // ← Agregar este import
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
@@ -67,7 +67,7 @@ const Contact = () => {
                             {/* ⭐ ENLACE FAQ CON IDIOMA DINÁMICO ⭐ */}
                             <p>
                                 {t('contact.checkFAQStart')}
-                                <a href={`/${currentLang}#faq`}>{t('contact.faqLinkText')}</a>
+                                <Link to={`/${currentLang}#faq`}>{t('contact.faqLinkText')}</Link>
                                 {t('contact.checkFAQEnd')}
                             </p>
                         </section>

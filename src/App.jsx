@@ -15,6 +15,8 @@ const ScrollHandler = () => {
   const location = useLocation();
 
   useEffect(() => {
+    let timeoutId;
+
     // Verificar si hay una posición guardada en el estado de navegación (cambio de idioma)
     if (location.state?.scrollPosition) {
       window.scrollTo(
@@ -30,7 +32,7 @@ const ScrollHandler = () => {
 
       if (element) {
         // Esperar a que el contenido esté renderizado
-        setTimeout(() => {
+        timeoutId = setTimeout(() => {
           element.scrollIntoView({ behavior: 'auto', block: 'start' });
         }, 150);
       }
@@ -39,6 +41,12 @@ const ScrollHandler = () => {
     else {
       window.scrollTo(0, 0);
     }
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+    };
   }, [location]);
 
   return null;
@@ -63,6 +71,9 @@ function App() {
         <Route path="/contact" element={<Navigate to="/en/contact" replace />} />
         <Route path="/privacy" element={<Navigate to="/en/privacy" replace />} />
         <Route path="/blog" element={<Navigate to="/en/blog" replace />} />
+
+        {/* Redirigir rutas desconocidas a /en */}
+        <Route path="*" element={<Navigate to="/en" replace />} />
       </Routes>
     </Router>
   );

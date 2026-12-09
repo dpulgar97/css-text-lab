@@ -11,7 +11,7 @@
 | Orden | Plan | Severidad | Categoría | Dependencias | Estado |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [001-clamp-state-and-rem-math.md](001-clamp-state-and-rem-math.md) | `HIGH` | Bugs + Performance | Ninguna | `COMPLETADO` |
-| 2 | [002-scroll-cleanup-and-dead-code.md](002-scroll-cleanup-and-dead-code.md) | `HIGH` | Bugs + Routing | Ninguna | `PENDIENTE` |
+| 2 | [002-scroll-cleanup-and-dead-code.md](002-scroll-cleanup-and-dead-code.md) | `HIGH` | Bugs + Routing | Ninguna | `COMPLETADO` |
 | 3 | [003-replace-dangerously-set-inner-html.md](003-replace-dangerously-set-inner-html.md) | `HIGH` | Security + UI Bug | Ninguna (si se ejecuta tras `001`, evitar conflictos en `ViewportPreview.jsx`) | `PENDIENTE` |
 | 4 | [004-accessibility-navbar-and-semantics.md](004-accessibility-navbar-and-semantics.md) | `HIGH` | Accessibility + Bugs | Recomendado tras `001` y `003` (comparte `ViewportPreview.jsx`) | `PENDIENTE` |
 | 5 | [005-converter-validation-and-copy-component.md](005-converter-validation-and-copy-component.md) | `MEDIUM` | Maintainability + Bugs | Recomendado tras `001` (comparte `ClampGenerator.jsx`) | `PENDIENTE` |

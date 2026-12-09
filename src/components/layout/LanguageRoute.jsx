@@ -15,7 +15,7 @@ const LanguageRoute = ({ children }) => {
             i18n.changeLanguage(lang);
             localStorage.setItem('i18nextLng', lang);
         } else {
-            navigate('/en');
+            navigate('/en', { replace: true });
         }
     }, [lang, i18n, navigate]);
 

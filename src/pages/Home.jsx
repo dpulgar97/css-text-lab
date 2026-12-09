@@ -1,7 +1,7 @@
 // src/pages/Home.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Island from '../features/typograghy-tool/Island';
 import Navbar from '../components/layout/Navbar';
@@ -229,9 +229,9 @@ const Home = () => {
                         <div className="teaser-content">
                             <h2 className="section-title">{t('home.blogTeaserTitle')}</h2>
                             <p className="section-subtitle">{t('home.blogTeaserSubtitle')}</p>
-                            <a href="/blog" className="btn-primary">
+                            <Link to={`/${currentLang}/blog`} className="btn-primary">
                                 {t('home.visitBlog')} →
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </section>
